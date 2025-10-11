@@ -151,9 +151,9 @@ while True:
                                         print("")
                                 elif identifier[0].lower() == "cd":
                                         break
-                                elif identifier[0] == "cls":
+                                elif identifier[0] == "cls"or identifier[0] == "clear":
                                         os.system("cls" if os.name == "nt" else "clear")
                                 else:
                                         print("Invalid command\n")
-                        except KeyError:
+                        except IndexError:
                                 print("Error: Please provide an ID")

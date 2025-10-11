@@ -65,35 +65,50 @@ def schemadef():
         arg = f'{" " * indent}'
 
         while True:
-                key = input(arg)
-                key = key.strip()
+                while True:
+                        key = input(arg)
+                        key = key.strip()
+                        foundWrongChar = False
+
+                        if key.endswith("{}") or key.endswith("[]"):
+                                temp = key[:-3]
+                        else:
+                                temp = key
+
+                        for i in temp:
+                                if i.lower() not in "abcdefghijklmnopqrstuvwxyz0123456789_":
+                                        foundWrongChar = True
+
+                        if foundWrongChar == True:
+                                print(f"{arg}    Field name can contain only alphanumeric characters and underscore (_)")
+                        else:
+                                break
 
                 if "__end__" not in key:
-                        if "__end__" not in key:
-                                # Strip any type indicators before checking for duplicates
-                                baseKey = key.removesuffix("[]").removesuffix("{}")
+                        # Strip any type indicators before checking for duplicates
+                        baseKey = key.removesuffix("[]").removesuffix("{}")
 
-                                if baseKey not in schemaDefinition:
-                                        if key.endswith("[]"):          # When the value of a key is a list
-                                                schemaDefinition[baseKey] = []
-                                        elif key.endswith("{}"):        # When the value of a key is a dictionary
-                                                indent += 4
-                                                schemaDefinition[baseKey] = schemadef()
-                                                indent -= 4
-                                        else:
-                                                schemaDefinition[baseKey] = None
+                        if baseKey not in schemaDefinition:
+                                if key.endswith("[]"):          # When the value of a key is a list
+                                        schemaDefinition[baseKey] = []
+                                elif key.endswith("{}"):        # When the value of a key is a dictionary
+                                        indent += 4
+                                        schemaDefinition[baseKey] = schemadef()
+                                        indent -= 4
                                 else:
-                                        if key.endswith("{}"):
-                                                confirm = input(f"{arg}Are you sure you want to remove {baseKey}? (y/n): ")
+                                        schemaDefinition[baseKey] = None
+                        else:
+                                if key.endswith("{}"):
+                                        confirm = input(f"{arg}Are you sure you want to remove {baseKey}? (y/n): ")
 
-                                                if confirm.lower() != "y":
-                                                        pass
-                                                else:
-                                                        print(f"\033[A\033[K{arg}\033[A\033[K{baseKey} \"{baseKey}\" removed")
-                                                        del schemaDefinition[baseKey]
+                                        if confirm.lower() != "y":
+                                                pass
                                         else:
-                                                print(f"{arg}\033[A\033[K{baseKey} \"{baseKey}\" removed")
+                                                print(f"\033[A\033[K{arg}\033[A\033[K{baseKey} \"{baseKey}\" removed")
                                                 del schemaDefinition[baseKey]
+                                else:
+                                        print(f"{arg}\033[A\033[K{baseKey} \"{baseKey}\" removed")
+                                        del schemaDefinition[baseKey]
                 else:
                         break
 

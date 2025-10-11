@@ -1,3 +1,11 @@
+# 1.2.3 (October 11, 2025)
+
+### Rule Enhancement
+- Field names must only contain alphanumeric characters and underscores (`_`). Spaces and other special characters are not permitted.
+
+### Fixes
+- Added validation to prevent duplicate instance IDs. System now enforces unique identifiers.
+
 # 1.2.0 (August 2, 2025)
 
 ### Additions:

@@ -106,9 +106,9 @@ def create(schema: dict, filePath:str):
                 entry_id = input(f"{arg}ID: ")
 
                 if entry_id in list(data.keys()):
-                        print(f"ID {entry_id} already exists")
-                if " " in entry_id:
-                        print("ID can't have blank space")
+                        print(f"Instance with ID {entry_id} already exists")
+                elif " " in entry_id:
+                        print("ID can't have white spaces")
                 else:
                         break
 
