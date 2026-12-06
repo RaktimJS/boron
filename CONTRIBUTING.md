@@ -84,25 +84,25 @@ There is nothing to `pip install`.
 1. **Fork** the repository on GitHub.
 2. **Clone** your fork:
 
-   ```bash
-   git clone https://github.com/RaktimJS/boron.git
-   cd boron
-   ```
+	```bash
+	git clone https://github.com/RaktimJS/boron.git
+	cd boron
+	```
 
 3. **Add the upstream remote** so you can stay in sync:
 
-   ```bash
-   git remote add upstream https://github.com/RaktimJS/boron.git
-   git fetch upstream
-   ```
+	```bash
+	git remote add upstream https://github.com/RaktimJS/boron.git
+	git fetch upstream
+	```
 
 4. **Run Boron** to confirm everything works:
 
-   ```bash
-   python commandLine.py
-   ```
+	```bash
+	python commandLine.py
+	```
 
-   `commandLine.py` is the entry point. On some systems the interpreter is called `python3`.
+	`commandLine.py` is the entry point. On some systems the interpreter is called `python3`.
 
 ---
 
@@ -130,20 +130,20 @@ When adding behavior, put it in the module that owns that command. If a helper i
 1. **Find or open an issue.** For anything beyond a trivial fix, comment on (or open) an issue first so work isn't duplicated and the approach can be agreed on.
 2. **Sync with upstream:**
 
-   ```bash
-   git checkout main
-   git pull upstream main
-   ```
+	```bash
+	git checkout main
+	git pull upstream main
+	```
 
 3. **Create your own branch from `main`. Never work directly on `main`.** All of your changes must live on a separate branch, and pull requests opened from a fork's `main` branch may be closed. Use a short, descriptive name:
 
-   ```bash
-   git checkout -b fix/duplicate-id-check
-   ```
+	```bash
+	git checkout -b fix/duplicate-id-check
+	```
 
-   Suggested prefixes: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`.
+	Suggested prefixes: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/`.
 
-   > **Note:** Keep your fork's `main` identical to `upstream/main`. It's only there so you can branch from an up-to-date base.
+	> **Note:** Keep your fork's `main` identical to `upstream/main`. It's only there so you can branch from an up-to-date base.
 
 4. **Make your changes** in small, logical steps.
 5. **Test manually** (see [Testing Your Changes](#testing-your-changes)).
