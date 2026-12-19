@@ -2,7 +2,7 @@
 
 ## Made by: Raktimjyoti Sarma
 
----
+> #### NOTE: Development has moved! Boron is now actively maintained in the [CherryPick repository](https://github.com/CherryPick-Student-Project/boron). Please direct all new issues and pull requests there.
 
 ## What is Boron?
 
